@@ -1,4 +1,4 @@
-# Wazuh All-in-One → Distributed Migration
+ # Wazuh All-in-One → Distributed Migration
 
 A real-world migration of a production **Wazuh 4.14 All-in-One** deployment into a **distributed architecture**, done without reinstalling the Wazuh Manager, losing agent enrollments, or breaking existing SOAR integrations.
 
@@ -49,7 +49,7 @@ flowchart LR
 | 3 | [Filebeat and Manager Indexer Connector](docs/03-filebeat-and-manager-connector.md) | Two separate data paths, each redirected and verified independently |
 | 4 | [Move all data off the old node](docs/04-move-data-off-old-node.md) | `auto_expand_replicas`, allocation filtering and shard relocation |
 | 5 | [Decommission the old Indexer and Dashboard](docs/05-decommission-old-indexer-dashboard.md) | Voting exclusion, safe stop, package removal, config cleanup, restart test |
-| 6 | [Integrations status](docs/06-integrations-status.md) | Test-alert method and findings for TheHive, IRIS and OpenVAS |
+| 6 | [Integrations verification](docs/06-integrations-status.md) | How TheHive, IRIS and OpenVAS were tested after the migration |
 | – | [Lessons learned](docs/lessons-learned.md) | The non-obvious findings worth knowing before you start |
 
 ## Final state
@@ -62,9 +62,8 @@ flowchart LR
 | Manager connector → new Indexer | All `wazuh-states-*` indices present, no connector errors after the switch |
 | New Dashboard | Login, agents, alerts, inventory and vulnerabilities load |
 | Old Indexer and Dashboard | Data moved, services stopped, packages purged (configs backed up) |
+| TheHive, IRIS and OpenVAS integrations | Verified working |
 | Wazuh Manager, agents, rules, integrations | Untouched |
-
-Open items are listed in [Integrations status](docs/06-integrations-status.md).
 
 ## Approach
 
