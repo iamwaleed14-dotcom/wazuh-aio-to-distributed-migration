@@ -1,0 +1,12 @@
+# Never commit secrets or certificates
+*.pem
+*.key
+*.crt
+*.p12
+*.keystore
+*.tar
+*.tar.gz
+*.zip
+.env
+*.bak
+*.backup
